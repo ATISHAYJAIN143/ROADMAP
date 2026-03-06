@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBM Data Analytics — 3 Month Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --surface2: #1c1c28;
+    --border: #2a2a3d;
+    --accent: #6c63ff;
+    --accent2: #ff6584;
+    --accent3: #43e97b;
+    --accent4: #f7971e;
+    --text: #e8e8f0;
+    --muted: #7b7b9a;
+    --m1: #6c63ff;
+    --m2: #f7971e;
+    --m3: #43e97b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 20% 20%, rgba(108,99,255,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(67,233,123,0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 60% 10%, rgba(255,101,132,0.05) 0%, transparent 40%);
+    animation: bgShift 12s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes bgShift {
+    0% { transform: translate(0,0) rotate(0deg); }
+    100% { transform: translate(2%, 2%) rotate(1deg); }
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 50px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(108,99,255,0.2), rgba(67,233,123,0.1));
+    border: 1px solid rgba(108,99,255,0.4);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 800;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #fff 30%, var(--accent) 70%, var(--accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 400;
+  }
+
+  /* Stats Row */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 40px;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 14px;
+    text-align: center;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+  }
+
+  .stat-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Progress Bar */
+  .overall-progress {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 40px;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .progress-title {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+  }
+
+  .progress-pct {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--accent3);
+  }
+
+  .progress-track {
+    background: var(--surface2);
+    border-radius: 100px;
+    height: 10px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 100px;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 0%;
+  }
+
+  /* Month Sections */
+  .month-section {
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .month-section:nth-child(1) { animation-delay: 0.4s; }
+  .month-section:nth-child(2) { animation-delay: 0.5s; }
+  .month-section:nth-child(3) { animation-delay: 0.6s; }
+
+  .month-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .month-dot {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .m1 .month-dot { background: rgba(108,99,255,0.2); color: var(--m1); border: 1px solid rgba(108,99,255,0.4); }
+  .m2 .month-dot { background: rgba(247,151,30,0.15); color: var(--m2); border: 1px solid rgba(247,151,30,0.4); }
+  .m3 .month-dot { background: rgba(67,233,123,0.15); color: var(--m3); border: 1px solid rgba(67,233,123,0.4); }
+
+  .month-info h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+  }
+
+  .m1 .month-info h2 { color: var(--m1); }
+  .m2 .month-info h2 { color: var(--m2); }
+  .m3 .month-info h2 { color: var(--m3); }
+
+  .month-info p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Checkpoints */
+  .checkpoints {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .checkpoint {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    user-select: none;
+  }
+
+  .checkpoint:hover {
+    border-color: var(--accent);
+    background: var(--surface2);
+    transform: translateX(4px);
+  }
+
+  .checkpoint.done {
+    opacity: 0.65;
+  }
+
+  .m1 .checkpoint.done { border-color: rgba(108,99,255,0.3); background: rgba(108,99,255,0.05); }
+  .m2 .checkpoint.done { border-color: rgba(247,151,30,0.3); background: rgba(247,151,30,0.05); }
+  .m3 .checkpoint.done { border-color: rgba(67,233,123,0.3); background: rgba(67,233,123,0.05); }
+
+  .check-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-size: 12px;
+  }
+
+  .m1 .checkpoint.done .check-btn { background: var(--m1); border-color: var(--m1); }
+  .m2 .checkpoint.done .check-btn { background: var(--m2); border-color: var(--m2); }
+  .m3 .checkpoint.done .check-btn { background: var(--m3); border-color: var(--m3); }
+
+  .checkpoint-body { flex: 1; }
+
+  .cp-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .cp-title {
+    font-weight: 600;
+    font-size: 15px;
+    transition: color 0.2s;
+  }
+
+  .checkpoint.done .cp-title {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
+  .cp-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  .tag-week { background: rgba(108,99,255,0.15); color: var(--accent); }
+  .tag-hours { background: rgba(67,233,123,0.12); color: var(--accent3); }
+  .tag-deadline { background: rgba(255,101,132,0.12); color: var(--accent2); }
+
+  .cp-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .cp-meta {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+
+  .cp-meta span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* Daily schedule box */
+  .daily-box {
+    background: linear-gradient(135deg, rgba(108,99,255,0.1), rgba(67,233,123,0.06));
+    border: 1px solid rgba(108,99,255,0.3);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s ease 0.35s both;
+  }
+
+  .daily-box h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    color: #fff;
+  }
+
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .schedule-item {
+    background: rgba(0,0,0,0.2);
+    border-radius: 10px;
+    padding: 14px;
+    border-left: 3px solid var(--accent);
+  }
+
+  .schedule-item:nth-child(2) { border-left-color: var(--accent3); }
+  .schedule-item:nth-child(3) { border-left-color: var(--accent4); }
+  .schedule-item:nth-child(4) { border-left-color: var(--accent2); }
+
+  .si-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+  }
+
+  .schedule-item:nth-child(2) .si-time { color: var(--accent3); }
+  .schedule-item:nth-child(3) .si-time { color: var(--accent4); }
+  .schedule-item:nth-child(4) .si-time { color: var(--accent2); }
+
+  .si-label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .si-desc {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* Tips */
+  .tips-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 32px;
+    animation: fadeUp 0.8s ease 0.7s both;
+  }
+
+  .tips-box h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    color: var(--accent4);
+  }
+
+  .tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tip:last-child { border-bottom: none; }
+
+  .tip-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .tip-text {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .tip-text strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* Reset btn */
+  .reset-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 20px;
+  }
+
+  .reset-btn:hover {
+    border-color: var(--accent2);
+    color: var(--accent2);
+  }
+
+  .completion-msg {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(135deg, rgba(67,233,123,0.1), rgba(108,99,255,0.1));
+    border: 1px solid rgba(67,233,123,0.3);
+    border-radius: 14px;
+    margin-bottom: 20px;
+    animation: pulse 2s ease infinite;
+  }
+
+  .completion-msg.show { display: block; }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(67,233,123,0.2); }
+    50% { box-shadow: 0 0 20px 4px rgba(67,233,123,0.15); }
+  }
+
+  .completion-msg h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    color: var(--accent3);
+    margin-bottom: 6px;
+  }
+
+  @media (max-width: 600px) {
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .schedule-grid { grid-template-columns: 1fr; }
+    .cp-top { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="badge">📊 Personalized Study Plan</div>
+    <h1>IBM Data Analytics<br>3-Month Roadmap</h1>
+    <p class="subtitle">Roz 2 ghante • Aaj se shuru • 6 March 2026 → 6 June 2026</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-number">151</div>
+      <div class="stat-label">Total Hours</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">2h</div>
+      <div class="stat-label">Roz Padhna</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">11</div>
+      <div class="stat-label">Courses</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" id="daysLeft">92</div>
+      <div class="stat-label">Din Bache</div>
+    </div>
+  </div>
+
+  <!-- Overall Progress -->
+  <div class="overall-progress">
+    <div class="progress-header">
+      <span class="progress-title">Overall Progress</span>
+      <span class="progress-pct" id="pctDisplay">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <!-- Completion message -->
+  <div class="completion-msg" id="completionMsg">
+    <h3>🎉 Badhaai Ho!</h3>
+    <p style="color: var(--muted); font-size: 14px;">Aapne IBM Data Analytics Certificate complete kar liya! Ab Google Advanced Analytics ki taraf badho 🚀</p>
+  </div>
+
+  <!-- Daily Schedule Box -->
+  <div class="daily-box">
+    <h3>⏰ Aapka Daily 2-Hour Schedule</h3>
+    <div class="schedule-grid">
+      <div class="schedule-item">
+        <div class="si-time">0:00 – 0:30</div>
+        <div class="si-label">📖 Theory / Video</div>
+        <div class="si-desc">Course ka lesson dekho, notes banao</div>
+      </div>
+      <div class="schedule-item">
+        <div class="si-time">0:30 – 1:15</div>
+        <div class="si-label">💻 Hands-on Practice</div>
+        <div class="si-desc">Labs, coding exercises, assignments</div>
+      </div>
+      <div class="schedule-item">
+        <div class="si-time">1:15 – 1:45</div>
+        <div class="si-label">🔁 Revision</div>
+        <div class="si-desc">Aaj jo seekha usse dobara dekho</div>
+      </div>
+      <div class="schedule-item">
+        <div class="si-time">1:45 – 2:00</div>
+        <div class="si-label">📝 Quiz / Test</div>
+        <div class="si-desc">Module quiz do ya notes update karo</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Month 1 -->
+  <div class="month-section m1">
+    <div class="month-header">
+      <div class="month-dot">M1</div>
+      <div class="month-info">
+        <h2>Month 1 — Foundation</h2>
+        <p>6 March → 6 April 2026 • Courses 1–4</p>
+      </div>
+    </div>
+    <div class="checkpoints">
+
+      <div class="checkpoint" onclick="toggle(this)">
+        <div class="check-btn">✓</div>
+        <div class="checkpoint-body">
+          <div class="cp-top">
+            <span class="cp-title">Course 1: Introduction to Data Analytics</span>
+            <span class="cp-tag tag-week">Week 1</span>
+          </div>
+          <div class="cp-desc">Data analytics kya hota hai, types of data, IBM tools ka overview. Aapka pehla step!</div>
+          <div class="cp-meta">
+            <span>⏱ ~8 hrs</span>
+            <span>📅 6–10 March</span>
+            <span>🎯 Easy — beginner level</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="checkpoint" onclick="toggle(this)">
+        <div class="check-btn">✓</div>
+        <div class="checkpoint-body">
+          <div class="cp-top">
+            <span class="cp-title">Course 2: Excel Basics for Data Analysis</span>
+            <span class="cp-tag tag-week">Week 2</span>
+          </div>
+          <div class="cp-desc">Pivot tables, VLOOKUP, data cleaning in Excel. Spreadsheets se analytics ka base banao.</div>
+          <div class="cp-meta">
+            <span>⏱ ~11 hrs</span>
+            <span>📅 11–17 March</span>
+            <span>🎯 Medium</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="checkpoint" onclick="toggle(this)">
+        <div class="check-btn">✓</div>
+        <div class="checkpoint-body">
+          <div class="cp-top">
+            <span class="cp-title">Course 3: Data Visualization & Dashboards</span>
+            <span class="cp-tag tag-week">Week 2–3</span>
+          </div>
+          <div class="cp-desc">Excel aur IBM Cognos Analytics se dashboards banana. Visual storytelling seekho.</div>
+          <div class="cp-meta">
+            <span>⏱ ~8 hrs</span>
+            <span>📅 18–24 March</span>
+            <span>🎯 Fun & Visual</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="checkpoint" onclick="toggle(this)">
+        <div class="check-btn">✓</div>
+        <div class="checkpoint-body">
+          <div class="cp-top">
+            <span class="cp-title">Course 4: Python for Data Science & AI</span>
+            <span class="cp-tag tag-week">Week 3–4</span>
+          </div>
+          <div class="cp-desc">Python basics — variables, loops, functions. Aapko basic Python aata hai toh yeh fast jayega!</div>
+          <div class="cp-meta">
+            <span>⏱ ~25 hrs</span>
+            <span>📅 25 March – 6 April</span>
+            <span>🎯 Aapko advantage hai yahan</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Month 2 -->
+  <div class="month-section m2">
+    <div class="month-header">
+      <div class="month-dot">M2</div>
+      <div class="month-info">
+        <h2>Month 2 — Core Skills</h2>
+        <p>7 April → 6 May 2026 • Courses 5–8</p>
+      </div>
+    </div>
+    <div class="checkpoints">
+
+      <div class="checkpoint" onclick="toggle(this)">
+        <div class="check-btn">✓</div>
+        <div class="checkpoint-body">
+          <div class="cp-top">
+            <span class="cp-title">Course 5: Python Project for Data Science</span>
+            <span class="cp-tag tag-week">Week 5</span>
+          </div>
+          <div class="cp-desc">Real project — stock data analysis. Yahan seekha hua Python apply hoga pehli baar.</div>
+          <div class="cp-meta">
+            <span>⏱ ~8 hrs</span>
+            <span>📅 7–13 April</span>
+            <span>🎯 Project-based</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="checkpoint" onclick="toggle(this)">
+        <div class="check-btn">✓</div>
+        <div class="checkpoint-body">
+          <div class="cp-top">
+            <span class="cp-title">Course 6: Databases & SQL for Data Science</span>
+            <span class="cp-tag tag-week">Week 6–7</span>
+          </div>
+          <div class="cp-desc">SELECT, JOINs, subqueries, real databases. Aapko SQL aata hai — yeh course fast jaayega!</div>
+          <div class="cp-meta">
+            <span>⏱ ~20 hrs</span>
+            <span>📅 14–27 April</span>
+            <span>🎯 Aapka strongest area</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="checkpoint" onclick="toggle(this)">
+        <div class="check-btn">✓</div>
+        <div class="checkpoint-body">
+          <div class="cp-top">
+            <span class="cp-title">Course 7: Data Analysis with Python</span>
+            <span class="cp-tag tag-week">Week 7–8</span>
+          </div>
+          <div class="cp-desc">Pandas, NumPy, data wrangling — yeh course thoda tough hai. Focus karke karo!</div>
+          <div class="cp-meta">
+            <span>⏱ ~15 hrs</span>
+            <span>📅 28 April – 6 May</span>
+            <span>🎯 Important! Zyada practice karo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="checkpoint" onclick="toggle(this)">
+        <div class="check-btn">✓</div>
+        <div class="checkpoint-body">
+          <div class="cp-top">
+            <span class="cp-title">✅ Month 2 Milestone: Mini Portfolio Project</span>
+            <span class="cp-tag tag-deadline">MILESTONE</span>
+          </div>
+          <div class="cp-desc">Koi ek dataset lo, Python + SQL use karo, aur ek chhota dashboard banao. Resume ke liye gold hai!</div>
+          <div class="cp-meta">
+            <span>📅 6 May tak</span>
+            <span>🏆 Portfolio ready</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Month 3 -->
+  <div class="month-section m3">
+    <div class="month-header">
+      <div class="month-dot">M3</div>
+      <div class="month-info">
+        <h2>Month 3 — Advanced & Capstone</h2>
+        <p>7 May → 6 June 2026 • Courses 9–11</p>
+      </div>
+    </div>
+    <div class="checkpoints">
+
+      <div class="checkpoint" onclick="toggle(this)">
+        <div class="check-btn">✓</div>
+        <div class="checkpoint-body">
+          <div class="cp-top">
+            <span class="cp-title">Course 8: Data Visualization with Python</span>
+            <span class="cp-tag tag-week">Week 9–10</span>
+          </div>
+          <div class="cp-desc">Matplotlib, Seaborn, Folium se beautiful charts. Data ko visually present karna seekhoge.</div>
+          <div class="cp-meta">
+            <span>⏱ ~20 hrs</span>
+            <span>📅 7–20 May</span>
+            <span>🎯 Creative + Technical</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="checkpoint" onclick="toggle(this)">
+        <div class="check-btn">✓</div>
+        <div class="checkpoint-body">
+          <div class="cp-top">
+            <span class="cp-title">Course 9: IBM AI & Data Analyst</span>
+            <span class="cp-tag tag-week">Week 10–11</span>
+          </div>
+          <div class="cp-desc">GenAI tools + data analyst workflow. Modern AI-powered analytics ka introduction.</div>
+          <div class="cp-meta">
+            <span>⏱ ~11 hrs</span>
+            <span>📅 21–27 May</span>
+            <span>🎯 Bonus: Future skills</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="checkpoint" onclick="toggle(this)">
+        <div class="check-btn">✓</div>
+        <div class="checkpoint-body">
+          <div class="cp-top">
+            <span class="cp-title">Course 10 & 11: Capstone Project + Assessment</span>
+            <span class="cp-tag tag-deadline">FINAL</span>
+          </div>
+          <div class="cp-desc">Real-world data analyst project — data collect karo, clean karo, analyze karo, present karo. Yeh aapka certificate proof hai!</div>
+          <div class="cp-meta">
+            <span>⏱ ~25 hrs</span>
+            <span>📅 28 May – 6 June</span>
+            <span>🏆 Certificate milega!</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="checkpoint" onclick="toggle(this)">
+        <div class="check-btn">✓</div>
+        <div class="checkpoint-body">
+          <div class="cp-top">
+            <span class="cp-title">🎓 IBM Certificate + LinkedIn Update</span>
+            <span class="cp-tag tag-deadline">GOAL</span>
+          </div>
+          <div class="cp-desc">Certificate download karo, LinkedIn pe add karo, aur Google Advanced Analytics ke liye ready ho jao!</div>
+          <div class="cp-meta">
+            <span>📅 6 June 2026</span>
+            <span>🚀 Next: Google Advanced Analytics</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Tips -->
+  <div class="tips-box">
+    <h3>💡 3-Month Success Tips</h3>
+    <div class="tip">
+      <span class="tip-icon">🔥</span>
+      <span class="tip-text"><strong>Streak maintain karo:</strong> Ek bhi din miss mat karo. Agar busy ho toh sirf 30 minute bhi chalega — streak tootna nahi chahiye!</span>
+    </div>
+    <div class="tip">
+      <span class="tip-icon">⚡</span>
+      <span class="tip-text"><strong>Python + SQL fast karao:</strong> Aapko already aata hai — in courses mein 30-40% time bachega. Woh time Pandas aur visualization pe lagao.</span>
+    </div>
+    <div class="tip">
+      <span class="tip-icon">📓</span>
+      <span class="tip-text"><strong>Notes banana zaroori hai:</strong> Sirf videos dekhne se kuch yaad nahi rehta. Har concept ke liye 2-3 line likhte jao Notion ya notebook mein.</span>
+    </div>
+    <div class="tip">
+      <span class="tip-icon">🏋️</span>
+      <span class="tip-text"><strong>Labs skip mat karo:</strong> IBM ke hands-on labs bahut important hain — real practice milti hai. Har lab complete karo chahe time lage.</span>
+    </div>
+    <div class="tip">
+      <span class="tip-icon">🎯</span>
+      <span class="tip-text"><strong>Weekend buffer:</strong> Agar koi week miss ho jaye toh weekend ke extra 2-3 ghante se cover karo. Plan mein 1 week buffer already hai.</span>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top: 20px;">
+    <button class="reset-btn" onclick="resetAll()">↺ Progress Reset Karo</button>
+  </div>
+
+</div>
+
+<script>
+  const TOTAL = 13; // total checkpoints
+
+  function toggle(el) {
+    el.classList.toggle('done');
+    const btn = el.querySelector('.check-btn');
+    btn.textContent = el.classList.contains('done') ? '✓' : '✓';
+    updateProgress();
+    saveState();
+  }
+
+  function updateProgress() {
+    const done = document.querySelectorAll('.checkpoint.done').length;
+    const pct = Math.round((done / TOTAL) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('pctDisplay').textContent = pct + '%';
+    document.getElementById('completionMsg').classList.toggle('show', pct === 100);
+  }
+
+  function saveState() {
+    const states = Array.from(document.querySelectorAll('.checkpoint')).map(el => el.classList.contains('done'));
+    try { localStorage.setItem('ibm_plan', JSON.stringify(states)); } catch(e){}
+  }
+
+  function loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('ibm_plan') || '[]');
+      const cps = document.querySelectorAll('.checkpoint');
+      saved.forEach((done, i) => {
+        if (done && cps[i]) cps[i].classList.add('done');
+      });
+    } catch(e){}
+    updateProgress();
+  }
+
+  function resetAll() {
+    if (confirm('Kya aap sure hain? Saari progress reset ho jaayegi.')) {
+      document.querySelectorAll('.checkpoint').forEach(el => el.classList.remove('done'));
+      try { localStorage.removeItem('ibm_plan'); } catch(e){}
+      updateProgress();
+    }
+  }
+
+  // Days left counter
+  const endDate = new Date('2026-06-06');
+  const today = new Date();
+  const daysLeft = Math.max(0, Math.ceil((endDate - today) / (1000 * 60 * 60 * 24)));
+  document.getElementById('daysLeft').textContent = daysLeft;
+
+  // Animate progress fill after load
+  window.addEventListener('load', () => {
+    setTimeout(loadState, 300);
+  });
+</script>
+</body>
+</html>
